@@ -93,6 +93,40 @@ std::string HumanBytes(std::uint64_t bytes)
     return buffer;
 }
 
+namespace
+{
+
+/**
+ * The app's ID until 1.0.2: the Homebrew Channel asks for IDs under a domain
+ * the author owns, so it became io.github.pustal.sonic3airknucklesweb. The TV treats that as another app,
+ * with its own folder, so AdoptLegacyData() hands the old app's data over.
+ */
+constexpr const char *kLegacyAppId = "org.sonic3air.webos";
+
+/**
+ * When @p dir (the data folder, $HOME/data) does not exist yet and the app
+ * installed under its old ID (kLegacyAppId, a sibling of @p home) has one,
+ * moves it here: a rename on the same storage, so nothing is copied and no
+ * space is needed. Does nothing when the TV does not let the app see the
+ * other app's folder.
+ */
+void AdoptLegacyData(const fs::path &home, const fs::path &dir)
+{
+    std::error_code ec;
+    if (fs::exists(dir, ec))
+        return;
+    const fs::path legacy = home.parent_path() / kLegacyAppId / dir.filename();
+    if (!fs::is_directory(legacy, ec))
+        return;
+    fs::rename(legacy, dir, ec);
+    if (ec)
+        std::fprintf(stderr, "[Storage] Could not move %s to %s (%s)\n", legacy.c_str(), dir.c_str(), ec.message().c_str());
+    else
+        std::fprintf(stderr, "[Storage] Moved %s to %s\n", legacy.c_str(), dir.c_str());
+}
+
+} // namespace
+
 Storage Storage::Resolve()
 {
     if (const char *overrideDir = std::getenv("S3AIR_DATA_DIR")) {
@@ -105,6 +139,7 @@ Storage Storage::Resolve()
         // desktop it is the user's home, so use a dedicated sub-folder.
 #if defined(S3W_TARGET_WEBOS)
         const fs::path dir = fs::path(home) / "data";
+        AdoptLegacyData(home, dir);
 #else
         const fs::path dir = fs::path(home) / ".local" / "share" / "Sonic3AIR-webOS";
 #endif

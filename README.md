@@ -2,7 +2,7 @@
 
 # Sonic 3 - Angel Island Revisited for WebOS
 
-**Version 1.0.2** · [Sonic 3 - Angel Island Revisited](https://sonic3air.org) (Sonic 3 A.I.R.), Eukaryot's
+**Version 1.1.0** · [Sonic 3 - Angel Island Revisited](https://sonic3air.org) (Sonic 3 A.I.R.), Eukaryot's
 fan remaster of Sonic 3 & Knuckles, built from [its source code](https://github.com/Eukaryot/sonic3air) as a
 **native** app for LG webOS TVs (SDL2, OpenGL ES 2), with a few TV-friendly extras:
 
@@ -60,6 +60,16 @@ which installs it and its updates from the Homebrew Channel itself.
 Sonic 3 A.I.R. builds, which do not run on a TV). As the TV has no browser for the game to open,
 **Open download page** shows the releases address in the app's menu, to open on a phone or computer;
 the Homebrew Channel installs the update.
+
+### From 1.0.2 or earlier: a new app ID
+
+Since 1.1.0 the app's ID is `io.github.pustal.sonic3airknucklesweb` (it was `org.sonic3air.webos`), as the webOS Homebrew Channel asks for IDs under a domain the author owns. The TV treats it as a new app, installed next to the old one. On its first start the new app moves the old one's data folder (game files, saves, settings) into its own when the TV lets it see that folder; otherwise upload the files again from the transfer page, or on a rooted TV move them yourself:
+
+```sh
+mv /media/developer/apps/usr/palm/applications/org.sonic3air.webos/data /media/developer/apps/usr/palm/applications/io.github.pustal.sonic3airknucklesweb/
+```
+
+(before the new app's first start). Files on USB drives are found as before. Then remove the old app.
 
 ## First start
 
@@ -158,7 +168,7 @@ npm install -g @webos-tools/cli                                # ares-package
 scripts/build-webos.sh
 ```
 
-The result is `dist/org.sonic3air.webos_<version>_arm.ipk`, with `dist/org.sonic3air.webos.manifest.json`
+The result is `dist/io.github.pustal.sonic3airknucklesweb_<version>_arm.ipk`, with `dist/io.github.pustal.sonic3airknucklesweb.manifest.json`
 for the Homebrew Channel. `cmake --build build-webos --target webos-install` installs it on the TV.
 
 Without the webOS toolchain, `cmake -B build && cmake --build build` builds the same app for desktop

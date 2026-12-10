@@ -14,7 +14,7 @@
 # screen and the menu are tested without a TV.
 
 cmake_minimum_required(VERSION 3.21)
-project(Sonic3AIRWebOS VERSION 1.0.2 LANGUAGES C CXX)
+project(Sonic3AIRWebOS VERSION 1.1.0 LANGUAGES C CXX)
 
 set(S3W_ROOT "${CMAKE_CURRENT_SOURCE_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${S3W_ROOT}/cmake")
@@ -27,7 +27,7 @@ set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-set(S3W_APP_ID "org.sonic3air.webos" CACHE STRING "webOS application id")
+set(S3W_APP_ID "io.github.pustal.sonic3airknucklesweb" CACHE STRING "webOS application id")
 
 # ---------------------------------------------------------------------------
 # Target: the TV (webOS toolchain) or a desktop Linux test build
